@@ -1,3 +1,7 @@
+import io.github.oshai.kotlinlogging.KotlinLogging
+
+private val logger = KotlinLogging.logger {}
+
 fun main() {
     val pattern = "roygbv"
     assert(pattern.length == pattern.toList().distinct().size)
@@ -16,6 +20,7 @@ fun main() {
 
     fun part2(input: List<String>): Int {
         val program = input.single()
+        logger.info { pattern.associateWith { it in program } }
         if (program.isEmpty()) return 0
         assert(pattern.toSet().containsAll(program.toSet()))
         val instructions = pattern.drop(1) + pattern.take(1)
